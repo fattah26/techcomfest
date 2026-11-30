@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* font diisi dari next/font di layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-canvas: #f8fafc;          /* background/canvas */
+  --color-surface: #ffffff;         /* background/surface */
+  --color-brand: #2563eb;           /* background/brand */
+  --color-brand-soft: #eff6ff;      /* background/brand-soft */
+
+  --color-ink: #0f172a;             /* text/primary */
+  --color-ink-muted: #475569;       /* text/secondary */
+  --color-ink-inverse: #ffffff;     /* text/inverse */
+  --color-line: #e2e8f0;            /* border/default */
+
+  --color-success: #16a34a;         /* state/success */
+  --color-success-soft: #f0fdf4;    /* state/success-soft */
+  --color-warning: #d97706;         /* state/warning */
+  --color-warning-soft: #fffbeb;    /* state/warning-soft */
+  --color-danger: #dc2626;          /* state/danger */
+  --color-danger-soft: #fef2f2;     /* state/danger-soft */
+  --color-accent: #0d9488;          /* accent/teal */
+
+  --text-display: 2.5rem;           /* Display/XL 40px */
+  --text-h1: 2rem;                  /* Heading/H1 32px */
+  --text-h2: 1.5rem;                /* Heading/H2 24px */
+  --text-h3: 1.25rem;               /* Heading/H3 20px */
+  --text-body-lg: 1rem;             /* Body/Large 16px */
+  --text-body: 0.875rem;            /* Body/Default 14px */
+  --text-body-sm: 0.75rem;          /* Body/Small 12px */
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: var(--text-body);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1, h2, h3 {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+  }
 }
