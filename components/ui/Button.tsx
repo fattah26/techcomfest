@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Loader2 } from "lucide-react";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -31,7 +32,10 @@ type CommonProps = {
 };
 
 type ButtonProps = CommonProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    href?: undefined;
+    loading?: boolean;
+  };
 
 type LinkProps = CommonProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
@@ -45,7 +49,7 @@ function getClassName(
   className?: string,
 ) {
   return cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors",
+    "cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
     "disabled:pointer-events-none",
     sizes[size],
@@ -108,6 +112,8 @@ export default function Button(props: ButtonProps | LinkProps) {
     className,
     children,
     type = "button",
+    loading = false,
+    disabled,
     ...rest
   } = props;
 
@@ -115,9 +121,15 @@ export default function Button(props: ButtonProps | LinkProps) {
     <button
       {...rest}
       type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       className={getClassName(variant, size, className)}
-    >
-      {leftIcon}
+>
+      {loading ? (
+        <Loader2 className="size-4 animate-spin" aria-hidden />
+      ) : (
+        leftIcon
+      )}
       {children}
       {rightIcon}
     </button>
