@@ -9,6 +9,8 @@ type Props = {
   steps?: readonly { id: number; label: string }[];
   currentStep?: number;
   showBackLink?: boolean;
+  backHref?: string;
+  backLabel?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -18,6 +20,8 @@ export default function AuthShell({
   steps,
   currentStep = 1,
   showBackLink = true,
+  backHref,
+  backLabel,
   children,
 }: Props) {
   return (
@@ -102,7 +106,14 @@ export default function AuthShell({
           showBackLink ? "pt-20" : "pt-12",
         )}
       >
-        {showBackLink && <BackLink />}
+        {showBackLink && (
+          <BackLink
+            href={backHref}
+            className="absolute left-6 top-6 lg:left-10 lg:top-8"
+          >
+            {backLabel}
+          </BackLink>
+        )}
 
         {/* Logo mobile, karena panel biru disembunyikan */}
         <Link
