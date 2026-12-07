@@ -44,8 +44,8 @@ export default function AuthShell({
           <ul className="mt-6 space-y-3">
             {benefits.map((item) => (
               <li key={item} className="flex items-center gap-3 text-body-lg">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-300">
-                  <Check className="size-3 text-white" strokeWidth={3.5} />
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-soft">
+                  <Check className="size-3 text-brand" strokeWidth={3.5} />
                 </span>
                 {item}
               </li>
@@ -66,7 +66,7 @@ export default function AuthShell({
                     <span
                       className={cn(
                         "flex size-8 shrink-0 items-center justify-center rounded-full text-body-sm font-semibold",
-                        done && "bg-blue-300 text-brand",
+                        done && "bg-surface text-brand",
                         active && "bg-white text-brand",
                         !done && !active && "bg-white/20 text-white",
                       )}
@@ -102,7 +102,7 @@ export default function AuthShell({
       {/* Area kanan */}
       <section
         className={cn(
-          "relative flex items-center justify-center bg-canvas px-6 pb-12",
+          "relative flex items-center justify-center bg-surface px-6 pb-12",
           showBackLink ? "pt-20" : "pt-12",
         )}
       >

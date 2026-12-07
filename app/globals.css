@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   /* font diisi dari next/font di layout.tsx */
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
@@ -49,22 +47,24 @@
 }
 
 @theme {
-  --color-canvas: #f8fafc;          /* background/canvas */
-  --color-surface: #ffffff;         /* background/surface */
-  --color-brand: #2563eb;           /* background/brand */
-  --color-brand-soft: #eff6ff;      /* background/brand-soft */
-  --color-ink: #0f172a;             /* text/primary */
-  --color-ink-muted: #475569;       /* text/secondary */
-  --color-ink-inverse: #ffffff;     /* text/inverse */
-  --color-line: #e2e8f0;            /* border/default */
+  /* Palet Techomfest: aubergine + emas lembut di atas putih */
+  --color-canvas: #ffffff;          /* background/canvas */
+  --color-surface: #faf8f6;         /* background/surface (kartu) */
+  --color-wash: #f6f2f4;            /* background/section selang-seling */
+  --color-brand: #2e1a38;           /* background/brand (aubergine) */
+  --color-brand-soft: #e7dfea;      /* background/brand-soft */
+  --color-ink: #181219;             /* text/primary */
+  --color-ink-muted: #6b6270;       /* text/secondary */
+  --color-ink-inverse: #f5f0f2;     /* text/inverse */
+  --color-line: #ddd5da;            /* border/default */
 
-  --color-success: #16a34a;         /* state/success */
-  --color-success-soft: #f0fdf4;    /* state/success-soft */
-  --color-warning: #d97706;         /* state/warning */
-  --color-warning-soft: #fffbeb;    /* state/warning-soft */
-  --color-danger: #dc2626;          /* state/danger */
-  --color-danger-soft: #fef2f2;     /* state/danger-soft */
-  --color-accent: #0d9488;          /* accent/teal */
+  --color-success: #4f7155;         /* state/success */
+  --color-success-soft: #e5ece4;    /* state/success-soft */
+  --color-warning: #9a7b3c;         /* state/warning */
+  --color-warning-soft: #f1e8d2;    /* state/warning-soft */
+  --color-danger: #c0452b;          /* state/danger */
+  --color-danger-soft: #f5e1da;     /* state/danger-soft */
+  --color-highlight: #c4a46a;       /* aksen emas lembut, pakai sangat sedikit */
 
   --text-display: 2.5rem;           /* Display/XL 40px */
   --text-h1: 2rem;                  /* Heading/H1 32px */
@@ -93,71 +93,39 @@
     outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
   }
 }
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Token shadcn, semuanya mengacu ke palet di @theme */
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-ink-inverse);
+  --secondary: var(--color-brand-soft);
+  --secondary-foreground: var(--color-brand);
+  --muted: #f1edf0;
+  --muted-foreground: var(--color-ink-muted);
+  --accent: var(--color-brand-soft);
+  --accent-foreground: var(--color-brand);
+  --destructive: var(--color-danger);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-brand);
+  --chart-1: var(--color-brand);
+  --chart-2: var(--color-highlight);
+  --chart-3: var(--color-success);
+  --chart-4: var(--color-warning);
+  --chart-5: var(--color-ink-muted);
+  --radius: 0.5rem;
+  --sidebar: var(--color-surface);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-brand);
+  --sidebar-primary-foreground: var(--color-ink-inverse);
+  --sidebar-accent: var(--color-brand-soft);
+  --sidebar-accent-foreground: var(--color-brand);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-brand);
 }
