@@ -14,7 +14,7 @@ export default function RegisterPage() {
     <AuthShell
       title="Mulai kelola usahamu."
       benefits={benefits}
-      showBackLink={false}
+      showBackLink={true}
     >
       <AuthCard>
         <h2 className="text-h3 font-bold text-ink">Buat akun pemilik toko</h2>

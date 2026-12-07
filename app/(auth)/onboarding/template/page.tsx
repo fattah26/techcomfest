@@ -19,7 +19,9 @@ export default function TemplatePage() {
       benefits={onboardingBenefits}
       steps={onboardingSteps}
       currentStep={1}
-      showBackLink={false}
+      showBackLink={true}
+      backHref="/register"
+      backLabel="Kembali"
     >
       <AuthCard size="lg">
         <p className="text-caption font-semibold uppercase text-brand">Langkah 1 dari 4</p>

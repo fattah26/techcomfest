@@ -77,7 +77,7 @@ export default function Navbar() {
         <Button variant="ghost" href="/login">
           Masuk
         </Button>
-        <Button>Mulai Gratis</Button>
+        <Button href="/register">Mulai Gratis</Button>
       </div>
     </header>
   );

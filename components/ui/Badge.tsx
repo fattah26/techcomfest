@@ -15,8 +15,8 @@ const base = "inline-flex items-center whitespace-nowrap select-none";
 
 const variants: Record<BadgeVariant, string> = {
   primary:
-    "h-8 gap-2 rounded-full bg-[#DBEAFE] px-4 text-xs font-semibold text-[#1D4ED8]",
-  soft: "h-[23px] gap-1.5 rounded-full bg-[#EFF6FF] px-3 text-xs font-semibold text-[#2563EB]",
+    "h-8 gap-2 rounded-full bg-surface px-4 text-xs font-semibold text-[#1c1b19]",
+  soft: "h-[23px] gap-1.5 rounded-full bg-surface px-3 text-xs font-semibold text-[#1c1b19]",
   floating:
     "gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-medium text-ink shadow-[0_10px_28px_rgba(15,23,42,0.08)]",
 };

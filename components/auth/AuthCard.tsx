@@ -12,7 +12,7 @@ export default function AuthCard({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl bg-surface p-8 shadow-[0_8px_30px_rgba(15,23,42,0.06)] sm:p-10",
+        "w-full rounded-3xl bg-canvas p-8 shadow-[0_8px_30px_rgba(15,23,42,0.06)] sm:p-10",
         size === "sm" ? "max-w-110" : "max-w-160",
         className,
       )}

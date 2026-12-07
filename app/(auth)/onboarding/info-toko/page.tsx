@@ -53,7 +53,9 @@ export default function InfoTokoPage() {
       benefits={onboardingBenefits}
       steps={onboardingSteps}
       currentStep={2}
-      showBackLink={false}
+      showBackLink={true}
+      backHref="/onboarding/template"
+      backLabel="Kembali"
     >
       <AuthCard size="lg">
         <p className="text-caption font-semibold uppercase text-brand">Langkah 2 dari 4</p>

@@ -47,7 +47,7 @@ export default function FaqSection({ id }: { id?: string }) {
         </p>
 
         <Image
-          src="/FAQ Illustration.svg"
+          src="/faq-illustration.svg"
           alt="Ilustrasi dashboard usaha"
           width={640}
           height={500}
@@ -66,9 +66,9 @@ export default function FaqSection({ id }: { id?: string }) {
               className="
                 rounded-2xl border border-line px-5 py-1
                 transition-colors duration-300 ease-in-out
-                data-[open]:border-[#D6E7FC]
-                data-[open]:bg-[#EEF6FF]
-                hover:border-[#D6E7FC]
+                data-[open]:border-surface
+                data-[open]:bg-surface
+                hover:border-brand
               "
             >
               <AccordionTrigger
